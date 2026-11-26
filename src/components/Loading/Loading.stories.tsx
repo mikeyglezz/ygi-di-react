@@ -1,12 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import App from './App';
+import { Loading } from './Loading';
 
 const meta = {
-  component: App,
-  parameters: {
-    layout: 'fullscreen',
-  },
-} satisfies Meta<typeof App>;
+  component: Loading,
+} satisfies Meta<typeof Loading>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

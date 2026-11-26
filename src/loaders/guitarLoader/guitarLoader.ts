@@ -1,6 +1,5 @@
 import { data, type LoaderFunctionArgs } from 'react-router';
-import { db } from '../../data/db';
-import type { Guitar } from '../../types';
+import { getGuitar } from '../../api';
 
 /**
  * Finds the guitar whose id is in the URL (`/guitars/:id`).
@@ -8,8 +7,9 @@ import type { Guitar } from '../../types';
  * @throws A 404 response when there is no guitar with that id, so the
  * route shows the not found page.
  */
-export const guitarLoader = ({ params }: LoaderFunctionArgs): Guitar => {
-  const guitar = db.find((item) => item.id === Number(params.id));
+export const guitarLoader = async ({ params }: LoaderFunctionArgs) => {
+  const id = Number(params.id);
+  const guitar = Number.isInteger(id) ? await getGuitar(id) : null;
 
   if (!guitar) {
     throw data(`No existe ninguna guitarra con el id ${params.id}.`, {

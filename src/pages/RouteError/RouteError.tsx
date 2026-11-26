@@ -11,6 +11,15 @@ const describeError = (error: unknown) => {
   return error instanceof Error ? error.message : 'Error desconocido';
 };
 
+export const RouteError = () => {
+  const error = useRouteError();
+  const isNotFound = isRouteErrorResponse(error) && error.status === 404;
+
+  if (isNotFound) return <NotFound message={describeError(error)} />;
+
+  return <ErrorPage message={describeError(error)} />;
+};
+
 const ErrorPage = ({ message }: { message: string }) => {
   useDocumentTitle('Algo ha fallado · GuitarLA');
 
@@ -26,13 +35,4 @@ const ErrorPage = ({ message }: { message: string }) => {
       </Link>
     </div>
   );
-};
-
-export const RouteError = () => {
-  const error = useRouteError();
-  const isNotFound = isRouteErrorResponse(error) && error.status === 404;
-
-  if (isNotFound) return <NotFound message={describeError(error)} />;
-
-  return <ErrorPage message={describeError(error)} />;
 };
