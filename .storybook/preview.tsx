@@ -3,6 +3,10 @@ import { CartProvider } from '../src/context';
 import { CART_STORAGE_KEY } from '../src/hooks';
 import '../src/index.css';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import { sb } from 'storybook/test';
+
+// Storybook uses the fake catalogue of `src/api/guitars/__mocks__`.
+sb.mock(import('../src/api/guitars/guitars.ts'));
 
 const preview: Preview = {
   tags: ['autodocs'],
