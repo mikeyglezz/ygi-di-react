@@ -1,7 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { Loading } from './components';
 import { Layout } from './layouts';
-import { guitarLoader, guitarsLoader } from './loaders';
+import { createGuitarAction, guitarLoader, guitarsLoader } from './loaders';
 import { GuitarDetail, Home, NewGuitar, NotFound, RouteError } from './pages';
 
 /** The routes of GuitarLA: a layout with the header and footer, and its pages. */
@@ -16,7 +16,11 @@ export const routes: RouteObject[] = [
         loader: guitarsLoader,
         HydrateFallback: Loading,
       },
-      { path: 'guitars/new', Component: NewGuitar },
+      {
+        path: 'guitars/new',
+        Component: NewGuitar,
+        action: createGuitarAction,
+      },
       { path: 'guitars/:id', Component: GuitarDetail, loader: guitarLoader },
       { path: '*', Component: NotFound },
     ],

@@ -36,3 +36,12 @@ export const NewGuitar: Story = {
 export const NotFound: Story = {
   args: { route: '/no-existe' },
 };
+
+export const NewGuitarWithErrors: Story = {
+  args: { route: '/guitars/new' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Guardar guitarra' })
+    );
+  },
+};
