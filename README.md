@@ -99,4 +99,4 @@ GitHub Pages at `https://<your-user>.github.io/di-react/`, `/storybook/` and
 never merged into `main`: it carries the changes Pages needs (the site hangs
 from a subfolder, so the build receives `BASE_PATH` for Vite's `base` and the
 router's `basename`, and `404.html` is a copy of `index.html`). To publish a
-new version: `git switch github-pages`, `git merge main`, `git push`.
+new version: `git switch github-pages`, `git merge main`, `git push`
