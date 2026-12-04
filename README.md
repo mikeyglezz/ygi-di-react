@@ -10,3 +10,5 @@ The catalogue lives in a [Supabase](https://supabase.com) project. To run the ap
 4. `npm install` and `npm run dev`.
 
 Tests and Storybook do not need Supabase: they use the fake catalogue in `src/api/guitars/__mocks__`.
+
+1. Create a Supabase project and run `supabase/schema.sql`, `supabase/seed.sql` and `supabase/insert-policies.sql` in its SQL Editor.
