@@ -27,4 +27,7 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const router = createBrowserRouter(routes);
+// basename follows Vite's base, so every route and <Link> works under /<repo>/.
+export const router = createBrowserRouter(routes, {
+  basename: import.meta.env.BASE_URL,
+});
